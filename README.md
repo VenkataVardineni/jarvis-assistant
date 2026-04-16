@@ -70,3 +70,7 @@ MIT — see `LICENSE`.
 ## CI
 
 GitHub Actions runs `npm ci`, `npm run build`, and `npm run lint` on every push (see `.github/workflows/ci.yml`).
+
+## Build status
+
+![CI](https://github.com/VenkataVardineni/jarvis-assistant/actions/workflows/ci.yml/badge.svg)
