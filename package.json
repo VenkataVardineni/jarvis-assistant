@@ -1,0 +1,35 @@
+{
+  "name": "jarvis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice-aware Jarvis-style assistant (Electron + Fastify + OpenAI tools).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VenkataVardineni/jarvis-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VenkataVardineni/jarvis-assistant/issues"
+  },
+  "homepage": "https://github.com/VenkataVardineni/jarvis-assistant#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:core && concurrently -n api,desktop -c blue,magenta \"npm run dev -w @jarvis/api\" \"npm run dev -w @jarvis/desktop\"",
+    "dev:api": "npm run dev -w @jarvis/api",
+    "dev:desktop": "npm run dev -w @jarvis/desktop",
+    "build": "npm run build:core && npm run build:api && npm run build:desktop",
+    "build:core": "npm run build -w @jarvis/core",
+    "build:api": "npm run build -w @jarvis/api",
+    "build:desktop": "npm run build -w @jarvis/desktop",
+    "start:api": "npm run start -w @jarvis/api",
+    "lint": "npm run build:core && tsc --noEmit -p apps/api/tsconfig.json && tsc --noEmit -p apps/desktop/tsconfig.node.json && tsc --noEmit -p apps/desktop/tsconfig.web.json"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
